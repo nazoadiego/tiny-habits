@@ -101,7 +101,7 @@ export class Cursor implements TCursor {
 			case 'left': return this.left()
 			case 'right': return this.right()
 			default:
-				throw new Error(`We are moving in strange ways, partner. Navigation with invalid direction: ${direction}`)
+				throw new Error(`We are moving in strange ways, partner. Navigation with invalid direction: ${String(direction)}`)
 		}
 	}
 

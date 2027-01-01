@@ -1,3 +1,7 @@
 allowBuilds:
   esbuild: true
   svelte-preprocess: true
+  # Not needed to run the Obsidian tests: wdio fetches chromedriver itself, and only for Obsidian.
+  classic-level: false
+  edgedriver: false
+  geckodriver: false

@@ -47,7 +47,7 @@ class HabitRepository implements THabitRepository {
 			const { habit, invalidEntries, hasInvalidSchedule } = Habit.fromFile(file, dateFilter, cadence)
 
 			for (const { date, status } of invalidEntries) {
-				this.platform.notify(`Invalid date format or status for entry in Habit file ${file.basename}. Date: ${date}. Status: ${status}`)
+				this.platform.notify(`Invalid date format or status for entry in Habit file ${file.basename}. Date: ${date}. Status: ${String(status)}`)
 			}
 
 			if (hasInvalidSchedule) {

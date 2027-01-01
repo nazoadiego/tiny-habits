@@ -93,10 +93,12 @@ export default defineConfig(
 
 			/*
 			 Also off, because they would change behavior or fight the platforms we run on:
+			 - Obsidian asks for window.setTimeout and the like, so that they work in popout windows.
 			 - Iterator helpers are not available on every Obsidian runtime (mobile WebViews), so keep arrays.
 			 - localStorage and the DOM return null.
 			 - Static methods name their class on purpose, so they keep working when detached.
 			 */
+			'unicorn/prefer-global-this': 'off',
 			'unicorn/prefer-iterator-helpers': 'off',
 			'unicorn/prefer-iterator-to-array': 'off',
 			'unicorn/no-null': 'off',

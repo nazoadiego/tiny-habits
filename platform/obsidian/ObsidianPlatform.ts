@@ -32,7 +32,7 @@ export default class ObsidianPlatform implements Platform {
 
 		if (!(file instanceof TFile)) return false
 
-		await this.app.fileManager.processFrontMatter(file, (frontmatter) => {
+		await this.app.fileManager.processFrontMatter(file, (frontmatter: Record<string, unknown>) => {
 			for (const [key, value] of Object.entries(values)) {
 				if (value === undefined) delete frontmatter[key]
 				else frontmatter[key] = value

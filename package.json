@@ -34,7 +34,7 @@
 		"builtin-modules": "5.5.0",
 		"esbuild": "0.28.2",
 		"esbuild-svelte": "^0.9.5",
-		"eslint": "^9.39.5",
+		"eslint": "^10.17.0",
 		"eslint-plugin-jsdoc": "^65.11.0",
 		"eslint-plugin-svelte": "^3.24.1",
 		"eslint-plugin-unicorn": "^63.0.0",

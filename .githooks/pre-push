@@ -1,0 +1,4 @@
+#!/bin/sh
+# Blocks a push that changes pnpm-lock.yaml while it has high or critical vulnerabilities.
+# Enabled by `pnpm install` through the "prepare" script (core.hooksPath).
+exec node scripts/audit-push.mjs "$1"

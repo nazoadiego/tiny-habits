@@ -1,7 +1,7 @@
 {
 	"id": "tiny-habits",
 	"name": "Tiny Habits",
-	"version": "1.4.0",
+	"version": "1.4.1",
 	"minAppVersion": "1.6.6",
 	"description": "Habit tracking table for your markdown notes.",
 	"author": "nazoadiego",

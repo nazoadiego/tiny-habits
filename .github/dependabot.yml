@@ -4,6 +4,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Wait before proposing new releases. pnpm's minimumReleaseAge rejects
+    # packages younger than 24h; security updates ignore cooldown.
+    cooldown:
+      default-days: 3
     groups:
       svelte:
         patterns: ['svelte', '@sveltejs/*', 'svelte-check']
@@ -19,6 +23,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Wait before proposing new releases. pnpm's minimumReleaseAge rejects
+    # packages younger than 24h; security updates ignore cooldown.
+    cooldown:
+      default-days: 3
     groups:
       actions:
         patterns: ['*']

@@ -8,6 +8,7 @@ import TableForm from 'components/TableForm.svelte'
 import { tableBlock, type TableDetails } from 'models/TableBlock'
 import SomethingWentWrongMessage from 'components/SomethingWentWrongMessage.svelte'
 import addHabit from 'app/addHabit'
+import CollapsedTables from 'app/CollapsedTables'
 import SourceSettings from 'models/SourceSettings'
 import type { Status } from 'models/Entry'
 import type Entry from 'models/Entry'
@@ -24,6 +25,7 @@ import { iconContext } from 'platform/iconContext'
 export default class TinyHabits {
 	private readonly platform
 	private readonly habitRepository
+	private readonly collapsedTables
 	private readonly dateFilters: Map<string, Set<string>> = new Map()
 	/** What one column is in each table, by folder. */
 	private readonly cadences: Map<string, Cadence> = new Map()
@@ -33,6 +35,7 @@ export default class TinyHabits {
 	constructor(platform: Platform) {
 		this.platform = platform
 		this.habitRepository = new HabitRepository(platform)
+		this.collapsedTables = new CollapsedTables(platform)
 	}
 
 	/**
@@ -56,6 +59,8 @@ export default class TinyHabits {
 		this.warnOnCadenceConflict(element, settings)
 		this.cadences.set(settings.folderPath, settings.cadence)
 
+		const isCollapsed = await this.collapsedTables.has(settings.folderPath)
+
 		return mount(HabitsTable, {
 			target: element,
 			context: iconContext((iconElement, icon) => this.platform.setIcon(iconElement, icon)),
@@ -66,6 +71,8 @@ export default class TinyHabits {
 				createHabit: () => this.openHabitForm(settings.folderPath),
 				moveHabit: (habits: Habit[], fromIndex: number, toIndex: number) => this.habitRepository.moveHabit(habits, fromIndex, toIndex),
 				loadHabits: (folderPath: string, dateFilter: Set<string>) => this.loadHabitStore(folderPath, dateFilter),
+				isInitiallyCollapsed: isCollapsed,
+				saveCollapsed: (isNowCollapsed: boolean) => void this.collapsedTables.set(settings.folderPath, isNowCollapsed),
 				settings
 			}
 		})

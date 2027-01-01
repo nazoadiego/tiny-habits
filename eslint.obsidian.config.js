@@ -7,7 +7,7 @@ import obsidianmd from 'eslint-plugin-obsidianmd'
  Svelte components are not covered.
  */
 export default defineConfig(
-	globalIgnores(['main.js', 'coverage', 'dev', 'e2e', 'specs', 'scripts', '**/*.config.*', '.obsidian-cache', '.impeccable']),
+	globalIgnores(['main.js', 'coverage', 'e2e', 'specs', 'scripts', '**/*.config.*', '.obsidian-cache', '.impeccable']),
 	...obsidianmd.configs.recommended,
 	{
 		files: ['**/*.ts'],
@@ -21,13 +21,8 @@ export default defineConfig(
 		rules: { 'obsidianmd/commands/no-plugin-id-in-command-id': 'off' }
 	},
 	{
-		// Collapsed tables are remembered in localStorage. Moving to Obsidian's per-vault storage would forget them, and needs a Platform method.
-		files: ['UI/CollapseStatus.ts'],
-		rules: { 'no-restricted-globals': 'off' }
-	},
-	{
-		// Only the dev page and the tests use the in-memory platform, so its notices go to the console.
-		files: ['platform/memory/**'],
-		rules: { 'obsidianmd/rule-custom-message': 'off' }
+		// The dev page runs in a plain browser: it has no popout windows, nor Obsidian's activeDocument and instanceOf.
+		files: ['dev/**'],
+		rules: { 'obsidianmd/prefer-active-doc': 'off', 'obsidianmd/prefer-instanceof': 'off' }
 	}
 )

@@ -20,9 +20,11 @@
 		createHabit: () => void;
 		moveHabit: THabitRepository['moveHabit'];
 		loadHabits: (folderPath: string, dateFilter: Set<string>) => void;
+		isInitiallyCollapsed: boolean;
+		saveCollapsed: (isCollapsed: boolean) => void;
 	}
 
-	const { updateEntries, editHabit, openHabit, createHabit, moveHabit, settings, loadHabits }: $Props = $props()
+	const { updateEntries, editHabit, openHabit, createHabit, moveHabit, settings, loadHabits, isInitiallyCollapsed, saveCollapsed }: $Props = $props()
 
 	const habits = $derived($habitStore[settings.folderPath])
 
@@ -80,9 +82,13 @@
 		today = currentDay()
 	}
 
-	const getSettings = () => settings
-	let collapseStatus = $state(new CollapseStatus(getSettings().folderPath))
-	const toggleCollapse = () => collapseStatus = collapseStatus.toggle()
+	// Only the starting point: from then on, the table keeps its own status.
+	let collapseStatus = $state(untrack(() => CollapseStatus.initial(isInitiallyCollapsed)))
+
+	function toggleCollapse() {
+		collapseStatus = collapseStatus.toggle()
+		saveCollapsed(collapseStatus.isCollapsed)
+	}
 </script>
 
 {#if habits}

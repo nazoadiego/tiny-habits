@@ -134,6 +134,14 @@ export default class ObsidianPlatform implements Platform {
 		new Notice(message)
 	}
 
+	loadData(): Promise<unknown> {
+		return this.plugin.loadData()
+	}
+
+	saveData(data: unknown): Promise<void> {
+		return this.plugin.saveData(data)
+	}
+
 	setIcon(element: HTMLElement, icon: string): void {
 		setIcon(element, icon)
 	}

@@ -38,7 +38,7 @@ export function seedHabitFiles() {
 	const today = new DateValue(new Date().toISOString())
 
 	const dailyFiles = HABITS.map((name, habitIndex) => {
-		const frontmatter: Record<string, Status | string | string[]> = {}
+		const frontmatter: Record<string, string | string[]> = {}
 		const schedule = SCHEDULES.get(name)
 		if (schedule) frontmatter.schedule = schedule
 

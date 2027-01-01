@@ -79,6 +79,33 @@ describe('Tiny Habits in Obsidian', () => {
 		})
 	})
 
+	it('remembers a collapsed table after the plugin reloads', async () => {
+		const isCollapsed = () => browser.execute(() => {
+			const body = document.querySelector('table.purple-theme tbody')
+			return body != undefined && getComputedStyle(body).display === 'none'
+		})
+
+		await $$('table.purple-theme .group-title')[0].click()
+		await browser.waitUntil(isCollapsed)
+		await browser.waitUntil(() => browser.executeObsidian(async ({ app }) => {
+			const path = `${app.vault.configDir}/plugins/tiny-habits/data.json`
+			if (!await app.vault.adapter.exists(path)) return false
+
+			const data = await app.vault.adapter.read(path)
+			return data.includes('"Habits"')
+		}))
+
+		await browser.executeObsidian(({ app }) => app.workspace.detachLeavesOfType('markdown'))
+		await obsidianPage.disablePlugin('tiny-habits')
+		await obsidianPage.enablePlugin('tiny-habits')
+		await obsidianPage.openFile('Table.md')
+		await browser.waitUntil(isCollapsed)
+
+		// The data outlives this test, so leave the table expanded for the others.
+		await $$('table.purple-theme .group-title')[0].click()
+		await browser.waitUntil(async () => !(await isCollapsed()))
+	})
+
 	it('logs no errors', async () => {
 		const logs = await browser.getLogs('browser') as { message: string }[]
 

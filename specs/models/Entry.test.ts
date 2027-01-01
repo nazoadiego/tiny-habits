@@ -35,3 +35,15 @@ describe(('it changes the cycles to the next status'), () => {
 		expect(entry.nextStatus()).toBe(Entry.STATUS.unstarted)
 	})
 })
+
+describe('validateFrontmatter', () => {
+	const YMDDate = '2026-01-15'
+
+	it.each(Entry.STATUS_ORDER)('accepts the status %s', status => {
+		expect(Entry.validateFrontmatter({ YMDDate, status })).toBe(true)
+	})
+
+	it.each(['constructor', 'toString', '__proto__', 'done', ''])('rejects the unknown status "%s"', status => {
+		expect(Entry.validateFrontmatter({ YMDDate, status })).toBe(false)
+	})
+})

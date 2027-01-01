@@ -23,7 +23,7 @@ export class CollapseStatus {
 
 
 	private isValidCollapseStatus(value: string | null): value is collapseState {
-		return typeof value === 'string' && value in CollapseStatus.COLLAPSE_STATES
+		return typeof value === 'string' && Object.values<string>(CollapseStatus.COLLAPSE_STATES).includes(value)
 	}
 
 	private getInitialState() {

@@ -70,7 +70,7 @@ class Entry implements TEntry {
 		return new Entry({ habitId, habitPath, date, status: Entry.STATUS.unstarted, isEmpty: true })
 	}
 
-	private static isValidStatus = (string: string): string is Status => string in Entry.STATUS
+	private static isValidStatus = (string: string): string is Status => Object.values<string>(Entry.STATUS).includes(string)
 
 	static validateFrontmatter({ YMDDate, status }: { status: unknown, YMDDate: string}): boolean {
 		return typeof status === 'string' ? this.isValidStatus(status) && new DateValue(YMDDate).isValid : false

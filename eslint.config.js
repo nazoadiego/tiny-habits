@@ -95,14 +95,11 @@ export default defineConfig(
 			 Also off, because they would change behavior or fight the platforms we run on:
 			 - Iterator helpers are not available on every Obsidian runtime (mobile WebViews), so keep arrays.
 			 - localStorage and the DOM return null.
-			 - no-computed-property-existence-check is off for now although it finds a real bug: `in` also matches inherited keys,
-			   so Entry accepts a status such as `constructor`. Turn the rule back on together with that fix.
 			 - Static methods name their class on purpose, so they keep working when detached.
 			 */
 			'unicorn/prefer-iterator-helpers': 'off',
 			'unicorn/prefer-iterator-to-array': 'off',
 			'unicorn/no-null': 'off',
-			'unicorn/no-computed-property-existence-check': 'off',
 			'unicorn/class-reference-in-static-methods': 'off'
 		}
 	},

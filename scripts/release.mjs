@@ -63,8 +63,8 @@ if (localTag.status === 0 && localTag.stdout.trim() !== releaseCommit) {
 if (localTag.status !== 0) run('git', ['tag', '-a', version, '-m', version])
 
 const remoteTags = run('git', ['ls-remote', '--tags', 'origin', `refs/tags/${version}`, `refs/tags/${version}^{}`], { capture: true })
-const remoteTagCommit = remoteTags.split('\n').find(line => line.endsWith(`refs/tags/${version}^{}`))?.split(/\s+/)[0]
-	?? remoteTags.split('\n').find(Boolean)?.split(/\s+/)[0]
+const remoteTagCommit = remoteTags.split('\n').find(line => line.endsWith(`refs/tags/${version}^{}`))?.split(/\s+/, 1)[0]
+	?? remoteTags.split('\n').find(Boolean)?.split(/\s+/, 1)[0]
 if (remoteTagCommit && remoteTagCommit !== releaseCommit) {
 	throw new Error(`Remote tag ${version} already points to another commit; refusing to move it.`)
 }

@@ -18,7 +18,9 @@ export type Platform = {
 	updateFrontmatter(path: string, values: FrontmatterUpdate): Promise<boolean>
 
 	/**
-	 @description Calls back with the parent folder path whenever a file is created, renamed, deleted or modified.
+	 @description
+		Calls back with the parent folder path whenever a file is created, renamed, deleted or modified.
+		A file that moves to another folder reports both folders.
 	 */
 	onFolderChanged(callback: (folderPath: string) => void): void
 

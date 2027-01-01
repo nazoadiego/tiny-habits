@@ -636,6 +636,11 @@
 		animation: expandRow 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 	}
 
+	/* Already collapsed when the note opens, so there is nothing to animate. */
+	tbody.init-collapsed {
+		display: none;
+	}
+
 	tbody.collapsed {
 		opacity: 0;
 		transform: translateY(-20px);

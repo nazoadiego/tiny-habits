@@ -5,12 +5,19 @@ import { setIcon } from './icons'
 import '../styles.css'
 import './obsidian-theme.css'
 
+/** Copies the only element inside a `<template>` of the page. */
+function cloneTemplate(id: string): HTMLElement {
+	const element = document.querySelector<HTMLTemplateElement>(`template#${id}`)?.content.querySelector<HTMLElement>('*')
+	if (element == undefined) throw new Error(`The page has no "${id}" template`)
+
+	return element.cloneNode(true) as HTMLElement
+}
+
 function showNotice(message: string) {
-	const notice = document.createElement('div')
-	notice.className = 'notice'
+	const notice = cloneTemplate('notice')
 	notice.textContent = message
 	document.querySelector('.notice-container')?.append(notice)
-	setTimeout(() => notice.remove(), 4000)
+	window.setTimeout(() => notice.remove(), 4000)
 }
 
 const platform = new InMemoryPlatform({
@@ -19,10 +26,7 @@ const platform = new InMemoryPlatform({
 	notify: showNotice,
 	// A stand-in for Obsidian's modal: a backdrop and a dialog that close on Escape or a click outside.
 	openModal: (title, render) => {
-		const container = document.createElement('div')
-		container.className = 'modal-container'
-		container.innerHTML = '<div class="modal-bg"></div><div class="modal"><div class="modal-title"></div><div class="modal-content"></div></div>'
-
+		const container = cloneTemplate('modal')
 		const content = container.querySelector<HTMLElement>('.modal-content')
 		const heading = container.querySelector<HTMLElement>('.modal-title')
 		if (content == undefined || heading == undefined) return
@@ -63,7 +67,7 @@ tinyHabits.watchHabitFiles()
 // Each code block on the page, as a user would write it in a note.
 for (const block of document.querySelectorAll<HTMLElement>('[data-habits-source]')) {
 	const source = block.querySelector('script[type="text/plain"]')?.textContent ?? ''
-	tinyHabits.renderCodeBlock(source, block)
+	void tinyHabits.renderCodeBlock(source, block)
 }
 
 // Habit names link to their note in Obsidian; there are no notes here.
@@ -87,4 +91,4 @@ themeToggle?.addEventListener('click', () => {
 })
 
 // For poking at the data from the browser console.
-Object.assign(globalThis, { platform })
+Object.assign(window, { platform })

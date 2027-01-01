@@ -71,6 +71,17 @@ export type Platform = {
 
 	notify(message: string): void
 
+	/**
+	 @description Reads what `saveData` stored, which outlives the session. Its shape is not checked, so validate it.
+	 @returns null or undefined when nothing was stored.
+	 */
+	loadData(): Promise<unknown>
+
+	/**
+	 @description Stores the plugin's own data, replacing what was there.
+	 */
+	saveData(data: unknown): Promise<void>
+
 	setIcon: IconRenderer
 }
 

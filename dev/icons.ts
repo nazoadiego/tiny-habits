@@ -18,5 +18,6 @@ export function setIcon(element: HTMLElement, icon: string) {
 		return
 	}
 
-	element.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="svg-icon ${icon}" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`
+	const source = `<svg xmlns="http://www.w3.org/2000/svg" class="svg-icon ${icon}" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`
+	element.replaceChildren(new DOMParser().parseFromString(source, 'image/svg+xml').documentElement)
 }

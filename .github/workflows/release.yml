@@ -13,6 +13,9 @@ on:
 
 permissions:
   contents: write
+  # For the attestations that prove the assets were built here.
+  id-token: write
+  attestations: write
 
 concurrency:
   group: release-${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
@@ -64,6 +67,13 @@ jobs:
         env:
           RELEASE_TAG: ${{ steps.release.outputs.tag }}
         run: node scripts/verify-release.mjs "$RELEASE_TAG"
+      - name: Attest release assets
+        uses: actions/attest@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            main.js
+            manifest.json
+            styles.css
       - name: Create missing tag
         if: github.event_name == 'workflow_dispatch' && steps.release.outputs.tag_exists == 'false'
         env:

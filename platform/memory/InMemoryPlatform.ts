@@ -24,11 +24,12 @@ export default class InMemoryPlatform implements Platform {
 	private readonly modalOpener
 	private readonly noteOpener
 	private readonly inserter
+	private data: unknown
 
 	constructor({ folders, files, notify, openModal, openNote, insertAtCursor, setIcon }: InMemoryPlatformOptions) {
 		this.folders = new Set(folders)
 		this.files = new Map(files.map(file => [file.path, file.frontmatter]))
-		this.notifyCallback = notify ?? ((message: string) => console.info(`[notice] ${message}`))
+		this.notifyCallback = notify ?? (() => {})
 		this.iconRenderer = setIcon ?? (() => {})
 		this.modalOpener = openModal ?? (() => {})
 		this.noteOpener = openNote ?? (() => {})
@@ -121,6 +122,14 @@ export default class InMemoryPlatform implements Platform {
 
 	notify(message: string): void {
 		this.notifyCallback(message)
+	}
+
+	async loadData(): Promise<unknown> {
+		return this.data
+	}
+
+	async saveData(data: unknown): Promise<void> {
+		this.data = data
 	}
 
 	setIcon(element: HTMLElement, icon: string): void {

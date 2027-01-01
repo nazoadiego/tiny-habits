@@ -2,8 +2,6 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { spawnSync } from 'node:child_process'
 import { prepareReleaseData, resolveVersion, VERSION_FILES } from './release-library.mjs'
 
-const RELEASE_BRANCH = 'master'
-
 function run(command, arguments_, options = {}) {
 	const result = spawnSync(command, arguments_, { encoding: 'utf8', stdio: options.capture ? 'pipe' : 'inherit' })
 	if (result.status !== 0) {
@@ -13,14 +11,16 @@ function run(command, arguments_, options = {}) {
 	return options.capture ? result.stdout.trim() : ''
 }
 
-function tryRun(command, arguments_) {
-	return spawnSync(command, arguments_, { encoding: 'utf8', stdio: 'pipe' })
+function tryGit(arguments_) {
+	return spawnSync('git', arguments_, { encoding: 'utf8', stdio: 'pipe' })
 }
 
 const requestedVersion = process.argv[2]
 if (!requestedVersion) {
 	throw new Error('Usage: pnpm release <major|minor|patch|major.minor.patch>')
 }
+
+const RELEASE_BRANCH = 'master'
 
 const branch = run('git', ['branch', '--show-current'], { capture: true })
 if (branch !== RELEASE_BRANCH) {
@@ -51,12 +51,14 @@ await Promise.all(entries.map(([name]) =>
 run('pnpm', ['build'])
 run(process.execPath, ['scripts/verify-release.mjs', version])
 run('git', ['add', ...VERSION_FILES])
-if (tryRun('git', ['diff', '--cached', '--quiet']).status !== 0) {
+if (tryGit(['diff', '--cached', '--quiet']).status !== 0) {
 	run('git', ['commit', '-m', `Release ${version}`])
 }
 
 const releaseCommit = run('git', ['rev-parse', 'HEAD'], { capture: true })
-const localTag = tryRun('git', ['rev-parse', '-q', '--verify', `refs/tags/${version}^{commit}`])
+// The braces are git's `<tag>^{commit}` syntax, not a template placeholder.
+// eslint-disable-next-line unicorn/no-incorrect-template-string-interpolation
+const localTag = tryGit(['rev-parse', '-q', '--verify', `refs/tags/${version}^{commit}`])
 if (localTag.status === 0 && localTag.stdout.trim() !== releaseCommit) {
 	throw new Error(`Tag ${version} already points to another commit; refusing to move it.`)
 }

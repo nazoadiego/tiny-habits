@@ -23,7 +23,7 @@ importers:
         version: 6.1.2(eslint@10.17.0)
       '@sveltejs/vite-plugin-svelte':
         specifier: ^7.4.0
-        version: 7.4.0(svelte@5.64.0(@typescript-eslint/types@8.79.0))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2))
+        version: 7.4.0(svelte@5.64.0(@typescript-eslint/types@8.79.0))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -58,8 +58,8 @@ importers:
         specifier: ^3.25.0
         version: 3.25.0(eslint@10.17.0)(svelte@5.64.0(@typescript-eslint/types@8.79.0))
       eslint-plugin-unicorn:
-        specifier: ^65.0.1
-        version: 65.0.1(eslint@10.17.0)
+        specifier: ^81.0.2
+        version: 81.0.2(eslint@10.17.0)(typescript@6.0.3)
       fishery:
         specifier: ^2.4.0
         version: 2.4.0
@@ -89,10 +89,10 @@ importers:
         version: 8.79.0(eslint@10.17.0)(typescript@6.0.3)
       vite:
         specifier: ^8.4.6
-        version: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)
+        version: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2))
+        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))
 
 packages:
 
@@ -328,6 +328,10 @@ packages:
     resolution: {integrity: sha512-MwcE1P+AZ4C6DWlpin/OmOA54mmIZ/+xZuJiQd4SyB29oAJjN30UW9wkKNptW2ctp4cEsvhlLY/CsQ1uoHDloQ==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
+  '@eslint/css-tree@4.1.5':
+    resolution: {integrity: sha512-9ME5iv3FufIP9pb8x1XykowZG7WjjcIQfbZo1pciGEtnSQ2NURlSZnB/SrD7ajKKRcHiQo4VvPJxDKRrIxHUpw==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=24}
+
   '@eslint/js@10.0.1':
     resolution: {integrity: sha512-zeR9k5pd4gxjZ0abRoIaxdc7I3nDktoXZk2qOv9gCNWx3mVwEn32VRhyLaRsDiJjTs0xq/T8mfPtyuXu7GWBcA==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
@@ -443,42 +447,36 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
-    libc: [glibc]
 
   '@rolldown/binding-linux-arm64-musl@1.6.0':
     resolution: {integrity: sha512-i1FzHA/zY03Ri01exOVOjfDEGn2agbJFWcVjUdr13dGHfoLk6L4O/sN/3eyBBhtFJkPamKYols5Z2fIFk7GonA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
-    libc: [musl]
 
   '@rolldown/binding-linux-ppc64-gnu@1.6.0':
     resolution: {integrity: sha512-2Yj9aJhXZUXjg832eLgdqx1MFqsLWLC0285bJOPDk8xywNaDMqUo+hDhglwDA0/sj25U0RzB7wGZBxbHGWKxug==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ppc64]
     os: [linux]
-    libc: [glibc]
 
   '@rolldown/binding-linux-s390x-gnu@1.6.0':
     resolution: {integrity: sha512-t3ULUwmiMOnCY/g7FlqGJMbjiNZ0L0JcwD9LKQfo+UOVgC2EYStbptS7E0CkyquNAv1RuVISfLgjkLyNo9KIlw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [s390x]
     os: [linux]
-    libc: [glibc]
 
   '@rolldown/binding-linux-x64-gnu@1.6.0':
     resolution: {integrity: sha512-Y9Re7e4aVfA/lfgVMbbMb9+D2d4kZzqnIz1EpfM38anIuz2fE1TkJt+143oXY7qvOk+lyVBxljBXWaWRdUZlCg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
-    libc: [glibc]
 
   '@rolldown/binding-linux-x64-musl@1.6.0':
     resolution: {integrity: sha512-OxehJv+vK1JmD950aDJ60SdunzRWgXs3CEu0L7TSObEN9KLfK6ivszN2t7U+Yyd5oFK7ltkkfd3IAdio5triJw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
-    libc: [musl]
 
   '@rolldown/binding-openharmony-arm64@1.6.0':
     resolution: {integrity: sha512-RaxEZO6i52uiwpySyPtHtt+5piyxCGuK+3wKiR79rYpEa8S0/4ckQ4589m8yhRZuRWuZo8JsmfhT/LDF8GbLCA==}
@@ -734,6 +732,9 @@ packages:
   change-case@5.4.4:
     resolution: {integrity: sha512-HRQyTk2/YPEkt9TnUPbOpr64Uw3KOicFWPVBb+xiHvd6eBx/qPr9xqfBFDT8P2vWsvvz4jbEkfDe71W3VyNu2w==}
 
+  character-entities-html4@2.1.0:
+    resolution: {integrity: sha512-1v7fgQRj6hnSwFpq1Eu0ynr/CDEw0rXo2B61qXrLNdHZmPKgb7fqS1a2JwF0rISo9q77jDI8VMEHoApn8qDoZA==}
+
   chokidar@4.0.3:
     resolution: {integrity: sha512-Qgzu8kfBvo+cA4962jnP1KkS6Dop5NS6g7R5LFYJr4b8Ub94PPQXUksCw9PvXoeXPRRddRNC5C1JQUR2SMGtnA==}
     engines: {node: '>= 14.16.0'}
@@ -790,6 +791,14 @@ packages:
   electron-to-chromium@1.5.517:
     resolution: {integrity: sha512-xLabu7/GolFWpERFLb/RNIVTAsOEmMfWHcCwFnv0I5yqs9O5FMpMxrmSiceqan+qmqLP9JxM9BLVB0TCzVGAqw==}
 
+  entities@8.1.0:
+    resolution: {integrity: sha512-kxL7msIffSuh9aaFAMD7rxAIuTRMAHMeBtgHW2yUdWw732ZNh4MehkF2gdjvtdmikkaIP9bFDDJOPlsvm7avrA==}
+    engines: {node: '>=20.19.0'}
+
+  entities@9.0.1:
+    resolution: {integrity: sha512-YJs5PJ5WPR5MgMFhLzlhcNsLsL/x9jb3XX57cT6K8CrqsONOJO5kRF54EFpTf8lyPu4xco6xXstrxJscfMa+Ew==}
+    engines: {node: '>=20.19.0'}
+
   es-module-lexer@2.3.2:
     resolution: {integrity: sha512-poHGpORABojJJucnV9KbOavETW8lBVnphkW77ER5/BQ5Fz7oXSoCNek7IH3vR5nRjdsEz926ibFYX8KtLQmdyw==}
 
@@ -837,11 +846,15 @@ packages:
       svelte:
         optional: true
 
-  eslint-plugin-unicorn@65.0.1:
-    resolution: {integrity: sha512-daCrQrgxOoOz2uMPWB3Y3vvv/5q+ncwICI8IjoebiwtW87CaY4tAN5EEiRXTYVnf7qi1v1BGBdHOSnZLV0rx6A==}
-    engines: {node: ^20.10.0 || >=21.0.0}
+  eslint-plugin-unicorn@81.0.2:
+    resolution: {integrity: sha512-nGpGx6ioGxkJeDRFY47tk7wSIqxRaoxn9h4PNjaodozQLCPoFiMBVyU9Us4rcAB14873JdjbjEV9Ez1fKUp8vA==}
+    engines: {node: '>=22.13'}
     peerDependencies:
-      eslint: '>=9.38.0'
+      eslint: '>=10.4'
+      typescript: '*'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
 
   eslint-scope@8.4.0:
     resolution: {integrity: sha512-sNXOfKCn74rt8RICKMvJS7XKV/Xk9kA7DyJr8mJik3S7Cwgy3qlkkmyS2uQB3jiJg6VNdZd/pDBJu0nvG2NlTg==}
@@ -996,6 +1009,10 @@ packages:
   html-entities@2.6.3:
     resolution: {integrity: sha512-48AzGsAcrhfx/6AUGaUYo80i3LGMIJdKobWL1A2LUv7jA+aFy/bL+9cMppN0ovSWDuqqZkKp43p1elFE68EH9g==}
 
+  identifier-regex@1.1.0:
+    resolution: {integrity: sha512-SLX4H/vtcYlYnL7XqnuJKHU7Z8517TgsW9nmQiGOgMCjQ8V/deLYu6bEmbGoXe7WMMhc9+EUGyFFneHja8KabA==}
+    engines: {node: '>=18'}
+
   ignore@5.3.2:
     resolution: {integrity: sha512-hsBTNUqQTDwkWtcdYI2i06Y/nUBEsNEDJKjWdigLvegy8kDuJAS8uRlpkkcQpyEXL0Z/pjDy5HBmMjRCJ2gq+g==}
     engines: {node: '>= 4'}
@@ -1093,28 +1110,24 @@ packages:
     engines: {node: '>= 12.0.0'}
     cpu: [arm64]
     os: [linux]
-    libc: [glibc]
 
   lightningcss-linux-arm64-musl@1.33.0:
     resolution: {integrity: sha512-yiO5ROMuYQgXbC60yjZU5CYSFZGKXL0HFATXt9mHJn1+zW55oCtMI9NfcVhYLMFDL7gV7oBPon/EmMMGg2OvtQ==}
     engines: {node: '>= 12.0.0'}
     cpu: [arm64]
     os: [linux]
-    libc: [musl]
 
   lightningcss-linux-x64-gnu@1.33.0:
     resolution: {integrity: sha512-ar+Ju7LmcN0Jo4FpL4hpFybwNG9/3A/Br5KW2n2jyODg3MEZXaDYADdemoNS+BDNfMgKvylJLj4S5tyRActuAg==}
     engines: {node: '>= 12.0.0'}
     cpu: [x64]
     os: [linux]
-    libc: [glibc]
 
   lightningcss-linux-x64-musl@1.33.0:
     resolution: {integrity: sha512-RYiYbkokw0trfKqqzfF55lginwEPrD3OJDfTuJzFs1MK6iFnDenaz1fqLLtX4ITG3OktJQXOeTaw1awrBAlZPw==}
     engines: {node: '>= 12.0.0'}
     cpu: [x64]
     os: [linux]
-    libc: [musl]
 
   lightningcss-win32-arm64-msvc@1.33.0:
     resolution: {integrity: sha512-1K+MPfLSFVpphzpdbfkhlWk6wBrTObBzS2T6db10PNOZgR9GoVsAWzwNyuhUYYbTp23j+4RrncfujZ4uAzXvwA==}
@@ -1154,6 +1167,9 @@ packages:
 
   magicast@0.5.5:
     resolution: {integrity: sha512-UicdXN8zQ3JHlxVq+28afMXPr1z7WNY6+7EJnzTdQWkTAlMLF5fNCCKxJHBQwGaNGR11581EiQmQzx73+MvszA==}
+
+  mdn-data@2.38.1:
+    resolution: {integrity: sha512-Szm3orFLXzfE0+i+lTqxl37von6JY7Du5PRj7Lw6ScS4NiLVK5565eWJ9JkpImJ26OWkXXgX6r4Q51SZYcLHCw==}
 
   minimatch@11.0.31:
     resolution: {integrity: sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==}
@@ -1222,6 +1238,9 @@ packages:
   parse-statements@1.0.11:
     resolution: {integrity: sha512-HlsyYdMBnbPQ9Jr/VgJ1YF4scnldvJpJxCVx6KgqPL4dxppsWrJHCIIxQXMJrqGnsRkNPATbeMJ8Yxu7JMsYcA==}
 
+  parse5@8.1.1:
+    resolution: {integrity: sha512-EcR/6WDcU7b2N3vQSxKALCk9lXGtUMQxXio008OEMBE0kavu/7JLfBEeFPzi43nMqVDSbEn3QCK+BMCc9zO//w==}
+
   path-exists@4.0.0:
     resolution: {integrity: sha512-ak9Qy5Q7jYb2Wwcey5Fpvg2KoAc/ZIhLSLOSBmRmygPsGwkVVt0fZa0qrtMz+m6tJTAHfZQ8FnmB4MG4LWy7/w==}
     engines: {node: '>=8'}
@@ -1286,6 +1305,10 @@ packages:
 
   qified@0.13.4:
     resolution: {integrity: sha512-LaDq8WI96p84Ep/TLtUevOKqrf5SNG1F/tGWIqNvWXpJVUoxED4BFYEs0aPxqDGTkHhp8flRhVzIEiO7F9GOPA==}
+    engines: {node: '>=22'}
+
+  quote-js-string@0.1.0:
+    resolution: {integrity: sha512-Y3NoRtprEEZQD8RfxMCfS0ZTqc4e+i18OrXEXAvpM6TfC/3y+0L5rNbZiSnbBBEkDfFzbpd8o+cE8q3/anjMGA==}
     engines: {node: '>=22'}
 
   readdirp@4.1.2:
@@ -1592,6 +1615,11 @@ packages:
     resolution: {integrity: sha512-vIYeF1u3CjlhAFekPPAk2h/Kv4T3mAkMox5OymRiJQB0spDP10LHvt+K7G9Ny6NuuMAb25/6n1qyUjAcGNf/AA==}
     engines: {node: '>= 6'}
 
+  yaml@2.9.1:
+    resolution: {integrity: sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==}
+    engines: {node: '>= 14.6'}
+    hasBin: true
+
   yocto-queue@0.1.0:
     resolution: {integrity: sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q==}
     engines: {node: '>=10'}
@@ -1767,6 +1795,11 @@ snapshots:
     dependencies:
       '@types/json-schema': 7.0.15
 
+  '@eslint/css-tree@4.1.5':
+    dependencies:
+      mdn-data: 2.38.1
+      source-map-js: 1.3.0
+
   '@eslint/js@10.0.1(eslint@10.17.0)':
     optionalDependencies:
       eslint: 10.17.0
@@ -1898,12 +1931,12 @@ snapshots:
 
   '@sveltejs/load-config@0.2.4': {}
 
-  '@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.64.0(@typescript-eslint/types@8.79.0))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2))':
+  '@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.64.0(@typescript-eslint/types@8.79.0))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))':
     dependencies:
       obug: 3.0.0
       svelte: 5.64.0(@typescript-eslint/types@8.79.0)
-      vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)
-      vitefu: 1.1.4(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2))
+      vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
+      vitefu: 1.1.4(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))
 
   '@types/chai@5.2.3':
     dependencies:
@@ -2035,7 +2068,7 @@ snapshots:
       obug: 3.0.0
       std-env: 4.3.0
       tinyrainbow: 3.2.1
-      vitest: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2))
+      vitest: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))
 
   '@vitest/istanbul-lib-coverage@2.2.0': {}
 
@@ -2043,14 +2076,14 @@ snapshots:
     dependencies:
       '@vitest/istanbul-lib-coverage': 2.2.0
 
-  '@vitest/mocker@5.1.2(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2))':
+  '@vitest/mocker@5.1.2(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.5.4
     optionalDependencies:
-      vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)
+      vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
 
   '@vitest/pretty-format@5.1.2':
     dependencies:
@@ -2066,7 +2099,7 @@ snapshots:
       pathe: 2.0.3
       sirv: 3.0.2
       tinyrainbow: 3.2.1
-      vitest: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2))
+      vitest: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))
 
   '@vitest/utils@5.1.2':
     dependencies:
@@ -2129,6 +2162,8 @@ snapshots:
 
   change-case@5.4.4: {}
 
+  character-entities-html4@2.1.0: {}
+
   chokidar@4.0.3:
     dependencies:
       readdirp: 4.1.2
@@ -2166,6 +2201,10 @@ snapshots:
   devalue@6.0.4: {}
 
   electron-to-chromium@1.5.517: {}
+
+  entities@8.1.0: {}
+
+  entities@9.0.1: {}
 
   es-module-lexer@2.3.2: {}
 
@@ -2254,24 +2293,34 @@ snapshots:
     transitivePeerDependencies:
       - ts-node
 
-  eslint-plugin-unicorn@65.0.1(eslint@10.17.0):
+  eslint-plugin-unicorn@81.0.2(eslint@10.17.0)(typescript@6.0.3):
     dependencies:
-      '@babel/helper-validator-identifier': 7.29.20
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0)
+      '@eslint/css-tree': 4.1.5
+      browserslist: 4.30.0
       change-case: 5.4.4
+      character-entities-html4: 2.1.0
       ci-info: 4.5.0
       core-js-compat: 3.52.0
       detect-indent: 7.0.2
+      entities: 8.1.0
       eslint: 10.17.0
       find-up-simple: 1.0.1
       globals: 17.15.1
+      identifier-regex: 1.1.0
       indent-string: 5.0.0
       is-builtin-module: 5.0.0
-      jsesc: 3.1.0
+      minimatch: 11.0.31
+      parse5: 8.1.1
       pluralize: 8.0.0
+      quote-js-string: 0.1.0
       regjsparser: 0.13.4
+      reserved-identifiers: 1.2.0
       semver: 7.8.6
       strip-indent: 4.1.1
+      yaml: 2.9.1
+    optionalDependencies:
+      typescript: 6.0.3
 
   eslint-scope@8.4.0:
     dependencies:
@@ -2424,6 +2473,10 @@ snapshots:
 
   html-entities@2.6.3: {}
 
+  identifier-regex@1.1.0:
+    dependencies:
+      reserved-identifiers: 1.2.0
+
   ignore@5.3.2: {}
 
   ignore@7.0.18: {}
@@ -2544,6 +2597,8 @@ snapshots:
       '@babel/types': 7.29.20
       source-map-js: 1.3.0
 
+  mdn-data@2.38.1: {}
+
   minimatch@11.0.31:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.15
@@ -2600,6 +2655,10 @@ snapshots:
 
   parse-statements@1.0.11: {}
 
+  parse5@8.1.1:
+    dependencies:
+      entities: 9.0.1
+
   path-exists@4.0.0: {}
 
   path-key@3.1.1: {}
@@ -2644,6 +2703,8 @@ snapshots:
   qified@0.13.4:
     dependencies:
       hookified: 3.3.1
+
+  quote-js-string@0.1.0: {}
 
   readdirp@4.1.2: {}
 
@@ -2822,7 +2883,7 @@ snapshots:
 
   util-deprecate@1.0.2: {}
 
-  vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2):
+  vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -2834,15 +2895,16 @@ snapshots:
       esbuild: 0.28.2
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
+      yaml: 2.9.1
 
-  vitefu@1.1.4(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)):
+  vitefu@1.1.4(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)):
     optionalDependencies:
-      vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)
+      vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
 
-  vitest@5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)):
+  vitest@5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2))
+      '@vitest/mocker': 5.1.2(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -2853,7 +2915,7 @@ snapshots:
       tinybench: 6.2.6
       tinyexec: 1.6.0
       tinyglobby: 0.2.17
-      vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)
+      vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 26.6.12
@@ -2873,6 +2935,8 @@ snapshots:
   word-wrap@1.2.5: {}
 
   yaml@1.10.3: {}
+
+  yaml@2.9.1: {}
 
   yocto-queue@0.1.0: {}
 

@@ -47,7 +47,7 @@ export default class Schedule {
 	static fromFrontmatter(value: unknown): { schedule: Schedule, isValid: boolean } {
 		if (value == undefined) return { schedule: Schedule.unscheduled(), isValid: true }
 
-		if (!Array.isArray(value) || !value.every(day => isWeekday(day))) return { schedule: Schedule.unscheduled(), isValid: false }
+		if (!Array.isArray(value) || value.some(day => !isWeekday(day))) return { schedule: Schedule.unscheduled(), isValid: false }
 
 		return { schedule: Schedule.of(value), isValid: true }
 	}

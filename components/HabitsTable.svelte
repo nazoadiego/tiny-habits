@@ -12,7 +12,7 @@
 	import { EntrySelection } from 'UI/EntrySelection'
 	import { untrack } from 'svelte'
 
-	interface $Props {
+	interface $Properties {
 		settings: SourceSettings;
 		updateEntries: THabitRepository['updateEntries'];
 		editHabit: (habit: Habit) => void;
@@ -22,7 +22,7 @@
 		loadHabits: (folderPath: string, dateFilter: Set<string>) => void;
 	}
 
-	const { updateEntries, editHabit, openHabit, createHabit, moveHabit, settings, loadHabits }: $Props = $props()
+	const { updateEntries, editHabit, openHabit, createHabit, moveHabit, settings, loadHabits }: $Properties = $props()
 
 	const habits = $derived($habitStore[settings.folderPath])
 

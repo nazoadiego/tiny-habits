@@ -16,7 +16,8 @@ describe('HabitOrder', () => {
 		})
 
 		it('keeps the incoming order for habits with the same order', () => {
-			expect(names(sortByOrder([habit('A', 1), habit('B', 1)]))).toEqual(['A', 'B'])
+			const sorted = sortByOrder([habit('A', 1), habit('B', 1)])
+			expect(names(sorted)).toEqual(['A', 'B'])
 		})
 	})
 

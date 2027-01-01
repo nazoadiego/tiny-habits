@@ -6,7 +6,7 @@
 	import Schedule, { WEEKDAYS, WEEKDAY_NAMES, type Weekday } from 'models/Schedule'
 	import type { HabitDetails } from 'repositories/HabitRepository'
 
-	interface $Props {
+	interface $Properties {
 		/** The habit being edited, or undefined to create one. */
 		habit?: Habit;
 		/** The folder of the table the form starts on. */
@@ -22,7 +22,7 @@
 		close: () => void;
 	}
 
-	const { habit, folderPath: startFolder, habitsByTable, cadenceByTable, save, openNote, close }: $Props = $props()
+	const { habit, folderPath: startFolder, habitsByTable, cadenceByTable, save, openNote, close }: $Properties = $props()
 
 	const cadenceOf = (folder: string): Cadence => cadenceByTable[folder] ?? 'day'
 

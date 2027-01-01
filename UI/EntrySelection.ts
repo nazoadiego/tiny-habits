@@ -44,15 +44,11 @@ export class EntrySelection {
 	}
 
 	add(key: EntryKey) {
-		if (this.has(key)) return this
-
-		return new EntrySelection([...this.keys, key])
+		return this.has(key) ? this : new EntrySelection([...this.keys, key])
 	}
 
 	remove(key: EntryKey) {
-		if (!this.has(key)) return this
-
-		return new EntrySelection([...this.keys].filter(selectedKey => selectedKey !== key))
+		return this.has(key) ? new EntrySelection([...this.keys].filter(selectedKey => selectedKey !== key)) : this
 	}
 
 	toggle(key: EntryKey) {
@@ -86,8 +82,6 @@ export class EntrySelection {
 		The focused cell when it is selected, otherwise the last one added.
 	 */
 	anchor(focused: EntryKey): EntryKey {
-		if (this.isEmpty || this.has(focused)) return focused
-
-		return this.last ?? focused
+		return this.isEmpty || this.has(focused) ? focused : this.last ?? focused
 	}
 }

@@ -62,7 +62,7 @@ class DateValue implements TDateValue {
 	 @returns The day of the week, from 0 (Sunday) to 6 (Saturday), or NaN for an invalid date.
 	 */
 	dayOfWeek() {
-		return this.value ? this.value.day() : Number.NaN
+		return this.value ? this.value.day() : NaN
 	}
 
 	// "Oct 26"
@@ -79,27 +79,21 @@ class DateValue implements TDateValue {
 	 @returns The Monday of this date's week, since weeks start on Monday.
 	 */
 	startOfWeek(): DateValue {
-		if (!this.value) return new DateValue('')
-
-		return this.subtractDays((this.value.day() + 6) % 7)
+		return this.value ? this.subtractDays((this.value.day() + 6) % 7) : new DateValue('')
 	}
 
 	/**
 	 @returns The first day of this date's month.
 	 */
 	startOfMonth(): DateValue {
-		if (!this.value) return new DateValue('')
-
-		return new DateValue(this.value.startOf('month').toISOString())
+		return new DateValue(this.value ? this.value.startOf('month').toISOString() : '')
 	}
 
 	/**
 	 @returns The last day of this date's month.
 	 */
 	endOfMonth(): DateValue {
-		if (!this.value) return new DateValue('')
-
-		return new DateValue(this.value.endOf('month').startOf('day').toISOString())
+		return new DateValue(this.value ? this.value.endOf('month').startOf('day').toISOString() : '')
 	}
 
 	toDate() {
@@ -141,21 +135,15 @@ class DateValue implements TDateValue {
 	}
 
 	addDays(days: number): DateValue {
-		if (!this.value) return new DateValue('')
-
-		return new DateValue(this.value.add(days, 'day').toISOString())
+		return new DateValue(this.value ? this.value.add(days, 'day').toISOString() : '')
 	}
 
 	addMonths(months: number): DateValue {
-		if (!this.value) return new DateValue('')
-
-		return new DateValue(this.value.add(months, 'month').toISOString())
+		return new DateValue(this.value ? this.value.add(months, 'month').toISOString() : '')
 	}
 
 	subtractDays(days: number): DateValue {
-		if (!this.value) return new DateValue('')
-
-		return new DateValue(this.value.subtract(days, 'day').toISOString())
+		return new DateValue(this.value ? this.value.subtract(days, 'day').toISOString() : '')
 	}
 }
 

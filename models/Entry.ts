@@ -73,9 +73,7 @@ class Entry implements TEntry {
 	private static isValidStatus = (string: string): string is Status => string in Entry.STATUS
 
 	static validateFrontmatter({ YMDDate, status }: { status: unknown, YMDDate: string}): boolean {
-		if (typeof status !== 'string') return false
-
-		return this.isValidStatus(status) && new DateValue(YMDDate).isValid
+		return typeof status === 'string' ? this.isValidStatus(status) && new DateValue(YMDDate).isValid : false
 	}
 
 	/**
@@ -107,9 +105,7 @@ class Entry implements TEntry {
 	}
 
 	isPending() {
-		if (this.isComplete() || this.isSkip()) return false
-
-		return true
+		return !(this.isComplete() || this.isSkip())
 	}
 }
 export default Entry

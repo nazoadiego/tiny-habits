@@ -2,9 +2,9 @@
 	import type Entry from 'models/Entry'
 	import Icon from './Icon.svelte'
 
-	type $Props = { status: Entry['status'] }
+	type $Properties = { status: Entry['status'] }
 
-	const { status }: $Props = $props()
+	const { status }: $Properties = $props()
 
 	const iconMap = {
 		unstarted: undefined,

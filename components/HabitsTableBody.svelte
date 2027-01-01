@@ -16,7 +16,7 @@
 	import { dropSlot, destinationOf } from 'UI/habitDrag'
 	import { tick } from 'svelte'
 
-	interface $Props {
+	interface $Properties {
 		habits: Habit[];
 		dates: DateValue[];
 		cadence: Cadence;
@@ -29,7 +29,7 @@
 		selection: EntrySelection;
 	}
 
-	let { habits, dates, cadence, updateEntries, editHabit, openHabit, createHabit, moveHabit, collapseStatus, selection = $bindable() }: $Props = $props()
+	let { habits, dates, cadence, updateEntries, editHabit, openHabit, createHabit, moveHabit, collapseStatus, selection = $bindable() }: $Properties = $props()
 
 	const noHabits = $derived(habits.length === 0)
 
@@ -39,7 +39,7 @@
 	let isNarrow = $state(false)
 
 	$effect(() => {
-		const query = globalThis.matchMedia('(max-width: 768px)')
+		const query = matchMedia('(max-width: 768px)')
 		const update = () => isNarrow = query.matches
 
 		update()

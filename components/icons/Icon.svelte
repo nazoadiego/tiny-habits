@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { getIconRenderer } from 'platform/iconContext'
 
-	type $Props = { icon: `lucide-${string}` | undefined }
+	type $Properties = { icon: `lucide-${string}` | undefined }
 
-	const { icon }: $Props = $props()
+	const { icon }: $Properties = $props()
 
 	const setIcon = getIconRenderer()
 

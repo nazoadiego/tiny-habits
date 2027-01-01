@@ -50,8 +50,18 @@ export default class ObsidianPlatform implements Platform {
 
 		const { vault, metadataCache } = this.app
 
+		// A moved file already has its new parent here, so the folder it left is only known from its old path.
+		const notifyRename = (file: TAbstractFile, oldPath: string) => {
+			const oldFolderPath = oldPath.slice(0, Math.max(oldPath.lastIndexOf('/'), 0)) || '/'
+			// Renaming a folder renames its files too, and by then the old folder is gone.
+			const hasLeftFolder = oldFolderPath !== file.parent?.path && vault.getFolderByPath(oldFolderPath) != undefined
+
+			if (hasLeftFolder) callback(oldFolderPath)
+			notify(file)
+		}
+
 		this.plugin.registerEvent(vault.on('create', notify))
-		this.plugin.registerEvent(vault.on('rename', notify))
+		this.plugin.registerEvent(vault.on('rename', notifyRename))
 		this.plugin.registerEvent(vault.on('delete', notify))
 		this.plugin.registerEvent(vault.on('modify', notify))
 		this.plugin.registerEvent(metadataCache.on('changed', notify))

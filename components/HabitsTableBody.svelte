@@ -39,7 +39,7 @@
 	let isNarrow = $state(false)
 
 	$effect(() => {
-		const query = globalThis.matchMedia('(max-width: 768px)')
+		const query = matchMedia('(max-width: 768px)')
 		const update = () => isNarrow = query.matches
 
 		update()

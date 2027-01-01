@@ -4,7 +4,9 @@ describe('InMemoryPlatform', () => {
 	it('reports the parent folder after a frontmatter write', async () => {
 		const platform = new InMemoryPlatform({ folders: ['habits'], files: [{ path: 'habits/Read.md' }] })
 		const changedFolders: string[] = []
-		platform.onFolderChanged(folderPath => changedFolders.push(folderPath))
+		platform.onFolderChanged(folderPath => {
+			changedFolders.push(folderPath)
+		})
 
 		await platform.updateFrontmatter('habits/Read.md', { '2026-01-01': 'completed', '2026-01-02': 'skip' })
 		await Promise.resolve()
@@ -41,7 +43,10 @@ describe('InMemoryPlatform folders', () => {
 		const inserted: string[] = []
 
 		expect(new InMemoryPlatform({ folders: [], files: [] }).insertAtCursor('x')).toBe(false)
-		expect(new InMemoryPlatform({ folders: [], files: [], insertAtCursor: text => inserted.push(text) > 0 }).insertAtCursor('x')).toBe(true)
+		expect(new InMemoryPlatform({ folders: [], files: [], insertAtCursor: text => {
+			inserted.push(text)
+			return true
+		} }).insertAtCursor('x')).toBe(true)
 		expect(inserted).toEqual(['x'])
 	})
 })

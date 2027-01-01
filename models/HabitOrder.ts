@@ -21,13 +21,13 @@ export function sortByOrder(habits: Habit[]): Habit[] {
  @returns The habits whose `order` has to be written, which is none when the move changes nothing.
  */
 export function reorder(habits: Habit[], fromIndex: number, toIndex: number): OrderChange[] {
-	const isInside = (index: number) => Number.isInteger(index) && index >= 0 && index < habits.length
+	const isInside = (index: number) => Number.isSafeInteger(index) && index >= 0 && index < habits.length
 	if (!isInside(fromIndex) || !isInside(toIndex)) throw new RangeError(`Can't move habit ${fromIndex} to ${toIndex} among ${habits.length}`)
 
 	const moved = habits.toSpliced(fromIndex, 1).toSpliced(toIndex, 0, habits[fromIndex])
 
 	// A habit is written unless its `order` is already its position, so the first move numbers every habit.
-	return moved.flatMap((habit, order) => habit.order === order ? [] : [{ habit, order }])
+	return moved.map((habit, order) => ({ habit, order })).filter(change => change.habit.order !== change.order)
 }
 
 /**

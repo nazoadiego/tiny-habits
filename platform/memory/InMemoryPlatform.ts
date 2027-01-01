@@ -40,12 +40,10 @@ export default class InMemoryPlatform implements Platform {
 	}
 
 	listHabitFiles(folderPath: string): HabitFile[] | undefined {
-		if (!this.folders.has(folderPath)) return undefined
-
-		return [...this.files.entries()]
+		return this.folders.has(folderPath) ? [...this.files.entries()]
 			.filter(([path]) => parentPath(path) === folderPath)
 			.map(([path, frontmatter]) => ({ basename: basename(path), path, frontmatter: frontmatter && { ...frontmatter } }))
-			.toSorted((firstFile, secondFile) => fileName(firstFile.path).localeCompare(fileName(secondFile.path)))
+			.toSorted((firstFile, secondFile) => fileName(firstFile.path).localeCompare(fileName(secondFile.path))) : undefined
 	}
 
 	async updateFrontmatter(path: string, values: FrontmatterUpdate): Promise<boolean> {

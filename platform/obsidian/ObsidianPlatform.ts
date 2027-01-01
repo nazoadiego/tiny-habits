@@ -89,7 +89,9 @@ export default class ObsidianPlatform implements Platform {
 	private async ensureFolder(folderPath: string) {
 		let path = ''
 
-		for (const segment of folderPath.split('/').filter(Boolean)) {
+		const segments = folderPath.split('/').filter(Boolean)
+
+		for (const segment of segments) {
 			path = path === '' ? segment : `${path}/${segment}`
 
 			if (this.app.vault.getAbstractFileByPath(path) == undefined) await this.app.vault.createFolder(path)

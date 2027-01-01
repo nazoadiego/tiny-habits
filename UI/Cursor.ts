@@ -60,10 +60,10 @@ export class Cursor implements TCursor {
 	}
 
 	private validate(): void {
-		if (!Number.isInteger(this.verticalTotal) || this.verticalTotal <= 0)
+		if (!Number.isSafeInteger(this.verticalTotal) || this.verticalTotal <= 0)
 			throw new Error('Vertical total must be a positive integer')
 
-		if (!Number.isInteger(this.horizontalTotal) || this.horizontalTotal <= 0)
+		if (!Number.isSafeInteger(this.horizontalTotal) || this.horizontalTotal <= 0)
 			throw new Error('Horizontal total must be a positive integer')
 
 		if (this.verticalPosition < 0 || this.verticalPosition >= this.verticalTotal)

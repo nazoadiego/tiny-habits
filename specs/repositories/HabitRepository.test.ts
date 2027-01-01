@@ -19,7 +19,7 @@ function buildPlatform(extraFiles: { path: string, frontmatter?: Record<string, 
 			{ path: 'habits/archive/Old.md', frontmatter: { '2026-01-01': 'completed' } },
 			...extraFiles
 		],
-		notify: (message) => notices.push(message)
+		notify: (message) => { notices.push(message) }
 	})
 
 	return { platform, notices, repository: new HabitRepository(platform) }

@@ -3,10 +3,14 @@ import InMemoryPlatform from 'platform/memory/InMemoryPlatform'
 
 function setup() {
 	const notices: string[] = []
-	const platform = new InMemoryPlatform({ folders: ['habits'], files: [], notify: (message) => notices.push(message) })
+	const platform = new InMemoryPlatform({ folders: ['habits'], files: [], notify: (message) => {
+		notices.push(message)
+	} })
 	const opened: string[] = []
 
-	return { notices, opened, run: (folders: string[]) => addHabit(platform, folders, (folderPath) => opened.push(folderPath)) }
+	return { notices, opened, run: (folders: string[]) => addHabit(platform, folders, (folderPath) => {
+		opened.push(folderPath)
+	}) }
 }
 
 describe('addHabit', () => {

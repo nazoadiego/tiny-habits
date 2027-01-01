@@ -40,9 +40,7 @@ class SourceSettings implements TSourceSettings {
 
 		const messages: string[] = []
 
-		if (!this.validate(settings, messages)) return { settings: undefined, messages }
-
-		return { settings: new SourceSettings(settings.folderPath, settings.displayName, settings.cadence ?? 'day'), messages }
+		return { settings: this.validate(settings, messages) ? new SourceSettings(settings.folderPath, settings.displayName, settings.cadence ?? 'day') : undefined, messages }
 	}
 
 	/**

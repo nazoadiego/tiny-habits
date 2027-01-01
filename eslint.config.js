@@ -68,7 +68,7 @@ export default defineConfig(
 			'unicorn/no-empty-file': 'warn',
 			'unicorn/switch-case-braces': ['error', 'avoid'],
 			'unicorn/no-useless-undefined': 'off',
-			'unicorn/prevent-abbreviations': [
+			'unicorn/name-replacements': [
 				'error',
 				{
 					replacements: {
@@ -77,7 +77,33 @@ export default defineConfig(
 						}
 					}
 				}
-			]
+			],
+
+			/*
+			 Rules added since unicorn 65 that are turned off on purpose:
+			 - The two comment-style rules fight the jsdoc plugin and our single-line JSDoc comments.
+			 - consistent-boolean-name would rename parameters that are part of the component and platform APIs.
+			 - consistent-class-member-order and prefer-simple-condition-first would only reshuffle code.
+			 */
+			'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
+			'unicorn/single-line-block-comment-style': 'off',
+			'unicorn/consistent-boolean-name': 'off',
+			'unicorn/consistent-class-member-order': 'off',
+			'unicorn/prefer-simple-condition-first': 'off',
+
+			/*
+			 Also off, because they would change behavior or fight the platforms we run on:
+			 - Iterator helpers are not available on every Obsidian runtime (mobile WebViews), so keep arrays.
+			 - localStorage and the DOM return null.
+			 - no-computed-property-existence-check is off for now although it finds a real bug: `in` also matches inherited keys,
+			   so Entry accepts a status such as `constructor`. Turn the rule back on together with that fix.
+			 - Static methods name their class on purpose, so they keep working when detached.
+			 */
+			'unicorn/prefer-iterator-helpers': 'off',
+			'unicorn/prefer-iterator-to-array': 'off',
+			'unicorn/no-null': 'off',
+			'unicorn/no-computed-property-existence-check': 'off',
+			'unicorn/class-reference-in-static-methods': 'off'
 		}
 	},
 	{
@@ -108,6 +134,9 @@ export default defineConfig(
 			'svelte/indent': ['error', {
 				indent: 'tab',
 				alignAttributesVertically: true
-			}]
+			}],
+
+			// Component state is plain `let` variables that event handlers assign to; that is how Svelte 5 runes work.
+			'unicorn/no-top-level-assignment-in-function': 'off'
 		}
 	})

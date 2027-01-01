@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { prepareReleaseData, resolveVersion, validateReleaseData } from './release-library.mjs'
 
-function releaseData(version = '1.1.1') {
+function releaseData() {
+	const version = '1.1.1'
 	return {
 		'package.json': { version },
 		'manifest.json': { version, minAppVersion: '0.15.0' },

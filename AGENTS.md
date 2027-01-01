@@ -19,6 +19,7 @@ An Obsidian plugin that shows habit tables in notes. It is written in TypeScript
 - Don't rename command IDs. People's hotkeys point to them.
 - Habit notes belong to the user. Change only the frontmatter keys you mean to, and never the rest of the note.
 - Use pnpm 12. It refuses packages published in the last 24 hours, so pick an older version instead of turning that off.
+- A git hook runs `pnpm audit` when you push a change to `pnpm-lock.yaml`, and blocks the push on high or critical vulnerabilities. Update the package instead of using `--no-verify`.
 - Commit messages have no `Co-Authored-By` or other attribution lines. A git hook rejects the common ones.
 
 ## Checking a change

@@ -7,19 +7,12 @@
 
 	const setIcon = getIconRenderer()
 
-	function iconAction(node: HTMLDivElement, icon: string | undefined) {
+	/** Draws the icon, and draws it again when `icon` changes. */
+	function drawIcon(node: HTMLDivElement) {
 		if (icon) setIcon(node, icon)
 
-		return {
-			update(newIcon: typeof icon) {
-				node.replaceChildren()
-				if (newIcon) setIcon(node, newIcon)
-			},
-			destroy() {
-				node.replaceChildren()
-			}
-		}
+		return () => node.replaceChildren()
 	}
 </script>
 
-<div use:iconAction={icon} class="icon-container"></div>
+<div {@attach drawIcon} class="icon-container"></div>

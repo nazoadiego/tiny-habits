@@ -18,7 +18,7 @@
 			{title || 'Missing Habit Group Header'}
 		</th>
 		{#each dates as date (date.toYearMonthDayString())}
-			{@const label = columnLabel(date, cadence)}
+			{const label = $derived(columnLabel(date, cadence))}
 			<th
 				class="date-cell"
 				aria-label={cadence === 'day' ? date.toFullDateWithWeekday() : periodLabel(date, cadence)}

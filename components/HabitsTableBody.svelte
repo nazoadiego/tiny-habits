@@ -352,10 +352,18 @@
 		<NoHabitsMessage numberOfDates={dates.length} {createHabit} />
 	{:else}
 		{#each habits as habit, index (habit.id)}
-			<tr data-habit-row class:dragging={dragging?.habitId === habit.id} style:--drag-offset={dragging?.habitId === habit.id ? `${dragging.offsetY}px` : undefined} class:drop-before={dropEdge(index) === 'before'} class:drop-after={dropEdge(index) === 'after'}>
+			<tr
+				data-habit-row
+				class={{
+					dragging: dragging?.habitId === habit.id,
+					'drop-before': dropEdge(index) === 'before',
+					'drop-after': dropEdge(index) === 'after'
+				}}
+				style:--drag-offset={dragging?.habitId === habit.id ? `${dragging.offsetY}px` : undefined}
+			>
 				{@render habitCell(habit)}
 				{#each shownDates as date (date.toYearMonthDayString())}
-					{@const entry = getEntryByDate(habit.entries, date, habit.path, habit.id)}
+					{const entry = $derived(getEntryByDate(habit.entries, date, habit.path, habit.id))}
 					{@render entryCell(entry, habit.isOffDay(entry), cadence === 'day' ? undefined : periodLabel(date, cadence))}
 				{/each}
 			</tr>
@@ -381,8 +389,7 @@
 				</button>
 			{/if}
 			<button
-				class="habit-name"
-				class:pressed={pressedHabitId === habit.id}
+				class={['habit-name', { pressed: pressedHabitId === habit.id }]}
 				aria-label="Edit {habit.name}"
 				onclick={(event) => handleNameClick(event, habit)}
 				onpointerdown={(event) => handleNamePointerDown(event, habit)}
@@ -400,7 +407,7 @@
 {/snippet}
 
 {#snippet entryCell(entry: Entry, isOffDay: boolean, period?: string)}
-	{@const isSelected = selection.has(EntrySelection.keyOf(entry))}
+	{const isSelected = $derived(selection.has(EntrySelection.keyOf(entry)))}
 	<td
 		tabindex="0"
 		role="button"
@@ -411,9 +418,7 @@
 		onpointerdown={(event) => handlePointerDown(event, entry)}
 		onpointerenter={(event) => handlePointerEnter(event, entry)}
 		onkeydown={handleKeydown}
-		class="disable-text-selection entry-cell {entry.status}"
-		class:off-day={isOffDay}
-		class:selected={isSelected}
+		class={['disable-text-selection entry-cell', entry.status, { 'off-day': isOffDay, selected: isSelected }]}
 	>
 		<EntryIcon status={isOffDay ? Entry.STATUS.skip : entry.status} />
 	</td>

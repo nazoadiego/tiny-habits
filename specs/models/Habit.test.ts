@@ -38,7 +38,7 @@ describe('Habit.parseName', () => {
 	})
 
 	it('asks for a name when it is blank', () => {
-		expect(Habit.parseName('   ').message).toBe('Give the habit a name')
+		expect(Habit.parseName(' '.repeat(3)).message).toBe('Give the habit a name')
 	})
 
 	it.each(['a/b', String.raw`a\b`, 'a:b', 'a*b', 'a?b', 'a"b', 'a<b', 'a>b', 'a|b', 'a#b', 'a^b', 'a[b', 'a]b'])('rejects %s', (input) => {

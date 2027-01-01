@@ -241,7 +241,7 @@
 		const separator = key.lastIndexOf('|')
 		const habitId = CSS.escape(key.slice(0, separator))
 		const entryDate = CSS.escape(key.slice(separator + 1))
-		const cell = tableBody?.querySelector(`td[data-habit-id="${habitId}"][data-entry-date="${entryDate}"]`)
+		const cell = tableBody?.querySelector(`td[data-habit-id="${CSS.escape(habitId)}"][data-entry-date="${CSS.escape(entryDate)}"]`)
 
 		return cell instanceof HTMLTableCellElement ? cell : undefined
 	}

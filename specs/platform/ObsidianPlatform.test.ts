@@ -73,6 +73,20 @@ function setup(paths: { files?: string[], folders?: string[] } = {}) {
 	}
 }
 
+/** Fires the vault's rename event for a note that is now in `newFolder`, and returns the folders reported. */
+function foldersReportedByRename(folders: string[], oldPath: string, newFolder: string) {
+	const { platform, vault } = setup({ folders })
+	const changedFolders: string[] = []
+	platform.onFolderChanged(folderPath => {
+		changedFolders.push(folderPath)
+	})
+
+	const onRename = vault.on.mock.calls.find(([name]) => name === 'rename')?.[1] as (target: unknown, oldPath: string) => void
+	onRename({ parent: { path: newFolder } }, oldPath)
+
+	return changedFolders
+}
+
 describe('ObsidianPlatform', () => {
 	describe('updateFrontmatter', () => {
 		it('writes the values into the note\'s frontmatter, keeping the other keys', async () => {
@@ -228,18 +242,6 @@ describe('ObsidianPlatform', () => {
 
 			expect(callback.mock.calls).toEqual([['habits']])
 		})
-
-		/** Fires the vault's rename event for a note that is now in `newFolder`, and returns the folders reported. */
-		function foldersReportedByRename(folders: string[], oldPath: string, newFolder: string) {
-			const { platform, vault } = setup({ folders })
-			const changedFolders: string[] = []
-			platform.onFolderChanged(folderPath => { changedFolders.push(folderPath) })
-
-			const onRename = vault.on.mock.calls.find(([name]) => name === 'rename')?.[1] as (target: unknown, oldPath: string) => void
-			onRename({ parent: { path: newFolder } }, oldPath)
-
-			return changedFolders
-		}
 
 		it('reports both folders when a note moves, so the old table drops its row', () => {
 			expect(foldersReportedByRename(['daily', 'weekly'], 'daily/Read.md', 'weekly')).toEqual(['daily', 'weekly'])

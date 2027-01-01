@@ -8,8 +8,14 @@ function setup() {
 }
 
 describe('createLongPress', () => {
-	beforeEach(() => vi.useFakeTimers())
-	afterEach(() => vi.useRealTimers())
+	beforeEach(() => {
+		vi.useFakeTimers()
+		vi.stubGlobal('window', globalThis)
+	})
+	afterEach(() => {
+		vi.useRealTimers()
+		vi.unstubAllGlobals()
+	})
 
 	it('arms after 500ms of holding', () => {
 		const { onArm, press } = setup()

@@ -157,10 +157,12 @@ Obsidian sits behind the `Platform` interface in `platform/Platform.ts`. The plu
 
 Run with `pnpm run test`
 
+`pnpm run test:obsidian` builds the plugin and tries it in real Obsidian: the latest version on desktop and with the phone layout, and the oldest version we support. The first run downloads Obsidian into `.obsidian-cache` (1 to 2 GB). It uses its own copy of `e2e/vault`, never your vaults. On a Linux machine without a display, run it through `xvfb-run -a`.
+
 ### Linting
 [![Linting](https://github.com/nazoadiego/tiny-habits/actions/workflows/lint.yml/badge.svg)](https://github.com/nazoadiego/tiny-habits/actions/workflows/lint.yml)
 
-Run with `pnpm run lint`
+Run with `pnpm run lint`. It runs our own rules (`eslint.config.js`), then Obsidian's rules for community plugins (`eslint.obsidian.config.js`).
 
 ### Making a release
 

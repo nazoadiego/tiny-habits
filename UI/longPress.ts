@@ -15,12 +15,12 @@ type LongPressOptions = {
 	A press is armed after `delay` ms without moving more than `tolerance` px; releasing it then is a long press.
  */
 export function createLongPress({ onArm, onReset, delay = 500, tolerance = 10 }: LongPressOptions) {
-	let timer: ReturnType<typeof setTimeout> | undefined
+	let timer: number | undefined
 	let origin: { x: number, y: number } | undefined
 	let isArmed = false
 
 	function reset() {
-		clearTimeout(timer)
+		window.clearTimeout(timer)
 		timer = undefined
 		origin = undefined
 
@@ -30,10 +30,10 @@ export function createLongPress({ onArm, onReset, delay = 500, tolerance = 10 }:
 
 	return {
 		start(x: number, y: number) {
-			clearTimeout(timer)
+			window.clearTimeout(timer)
 			isArmed = false
 			origin = { x, y }
-			timer = setTimeout(() => {
+			timer = window.setTimeout(() => {
 				isArmed = true
 				onArm()
 			}, delay)

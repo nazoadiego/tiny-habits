@@ -1,0 +1,10 @@
+{
+	"extends": "../tsconfig.json",
+	"compilerOptions": {
+		"noEmit": true,
+		"typeRoots": ["../node_modules/@types", "../node_modules"],
+		"types": ["node", "@wdio/globals/types", "@wdio/mocha-framework", "wdio-obsidian-service"]
+	},
+	"include": ["**/*.ts", "../wdio.config.ts"],
+	"exclude": []
+}

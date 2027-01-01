@@ -156,6 +156,6 @@ export default class TinyHabits {
 		// This is a guard clause because we only want to react to events on our habit files, not every file.
 		if (!isHabitFolder) return
 
-		this.loadHabitStore(folderPath)
+		void this.loadHabitStore(folderPath)
 	}
 }

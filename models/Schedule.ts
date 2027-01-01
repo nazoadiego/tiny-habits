@@ -49,7 +49,7 @@ export default class Schedule {
 
 		if (!Array.isArray(value) || value.some(day => !isWeekday(day))) return { schedule: Schedule.unscheduled(), isValid: false }
 
-		return { schedule: Schedule.of(value), isValid: true }
+		return { schedule: Schedule.of(value as Weekday[]), isValid: true }
 	}
 
 	/** True when no day is chosen, which is how a habit without a schedule looks. */

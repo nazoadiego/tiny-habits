@@ -1,6 +1,6 @@
 <script lang="ts">
-	interface $Properties { numberOfDates: number; createHabit: () => void }
-	const { numberOfDates, createHabit }: $Properties = $props()
+	interface $Props { numberOfDates: number; createHabit: () => void }
+	const { numberOfDates, createHabit }: $Props = $props()
 </script>
 <tr>
 	<td class="no-habits-message" colspan={numberOfDates + 1}>

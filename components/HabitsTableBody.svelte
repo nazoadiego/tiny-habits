@@ -16,7 +16,7 @@
 	import { dropSlot, destinationOf } from 'UI/habitDrag'
 	import { tick } from 'svelte'
 
-	interface $Properties {
+	interface $Props {
 		habits: Habit[];
 		dates: DateValue[];
 		cadence: Cadence;
@@ -29,7 +29,7 @@
 		selection: EntrySelection;
 	}
 
-	let { habits, dates, cadence, updateEntries, editHabit, openHabit, createHabit, moveHabit, collapseStatus, selection = $bindable() }: $Properties = $props()
+	let { habits, dates, cadence, updateEntries, editHabit, openHabit, createHabit, moveHabit, collapseStatus, selection = $bindable() }: $Props = $props()
 
 	const noHabits = $derived(habits.length === 0)
 

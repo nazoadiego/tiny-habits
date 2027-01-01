@@ -68,7 +68,16 @@ export default defineConfig(
 			'unicorn/no-empty-file': 'warn',
 			'unicorn/switch-case-braces': ['error', 'avoid'],
 			'unicorn/no-useless-undefined': 'off',
-			'unicorn/prevent-abbreviations': 'error',
+			'unicorn/name-replacements': [
+				'error',
+				{
+					replacements: {
+						props: {
+							properties: false
+						}
+					}
+				}
+			],
 
 			/*
 			 Rules added since unicorn 65 that are turned off on purpose:
@@ -85,7 +94,9 @@ export default defineConfig(
 			/*
 			 Also off, because they would change behavior or fight the platforms we run on:
 			 - Iterator helpers are not available on every Obsidian runtime (mobile WebViews), so keep arrays.
-			 - localStorage and the DOM return null, and the `in` checks are on fixed lookup tables.
+			 - localStorage and the DOM return null.
+			 - no-computed-property-existence-check is off for now although it finds a real bug: `in` also matches inherited keys,
+			   so Entry accepts a status such as `constructor`. Turn the rule back on together with that fix.
 			 - Static methods name their class on purpose, so they keep working when detached.
 			 */
 			'unicorn/prefer-iterator-helpers': 'off',

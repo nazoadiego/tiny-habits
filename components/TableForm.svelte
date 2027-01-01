@@ -3,7 +3,7 @@
 	import { CADENCES, CADENCE_NAMES, type Cadence } from 'models/Cadence'
 	import { suggestFolder, type TableDetails } from 'models/TableBlock'
 
-	interface $Properties {
+	interface $Props {
 		/** The vault's existing folders. */
 		folders: string[];
 		/** Adds the table. Resolves to whether it worked; the dialog stays open when it didn't. */
@@ -11,7 +11,7 @@
 		close: () => void;
 	}
 
-	const { folders, save, close }: $Properties = $props()
+	const { folders, save, close }: $Props = $props()
 
 	const NEW_FOLDER = ''
 

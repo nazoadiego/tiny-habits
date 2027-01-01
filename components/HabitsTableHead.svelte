@@ -2,14 +2,14 @@
 	import type DateValue from 'models/DateValue'
 	import { columnLabel, periodLabel, type Cadence } from 'models/Cadence'
 
-	interface $Properties {
+	interface $Props {
 		title: string;
 		dates: DateValue[];
 		cadence: Cadence;
 		toggleCollapse: () => void;
 	}
 
-	const { title, dates, cadence, toggleCollapse }: $Properties = $props()
+	const { title, dates, cadence, toggleCollapse }: $Props = $props()
 </script>
 
 <thead>

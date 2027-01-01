@@ -27,3 +27,6 @@ data.json
 
 # Obsidian versions downloaded by the e2e tests
 .obsidian-cache
+
+# Screenshots from the check-in-obsidian skill
+.obsidian-check

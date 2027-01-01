@@ -29,6 +29,7 @@ An Obsidian plugin that shows habit tables in notes. It is written in TypeScript
 | Lint, ours and Obsidian's | `pnpm lint` |
 | Types and build | `pnpm build` |
 | Real Obsidian | `pnpm test:obsidian` |
+| Your open Obsidian app | the `check-in-obsidian` skill |
 | UI in a browser | `pnpm dev:web`, then http://localhost:5173 |
 
 CI runs the unit tests and lint on `master` only, not on pull requests, so run them before you open one.
